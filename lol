@@ -124,7 +124,6 @@ SELECT
 						Vue.ullink_type_code_inter2,
 						Vue.ullink_code_inter2,
 						Vue.ullink_compte_inter2,
-						Vue.ullink_type_compte_bene,
 						Vue.ullink_compte_bene,
 						Vue.ullink_type_code_bene,
 						Vue.ullink_code_bene,
@@ -160,3 +159,9 @@ SELECT
 						Vue.ullink_ref_tps,
 						Vue.ullink_motif_exoneration,
 						Vue.ullink_netting
+
+		    FROM		best_slib_bo_retour							RetourBO
+		    INNER JOIN	best_ullink_bo_message						MessBO
+		        ON		MessBO.bum_reference						=	RetourBO.bsr_reference
+		    INNER JOIN	V_best_ullink_bo_message_detail				Vue
+		        ON		CAST(MessBO.bum_reference AS VARCHAR)		=	CAST(Vue.ullink_ref_Flux  AS VARCHAR)
